@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Princess 🥺</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffeef8, #ffd3eb);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            color: #ff4a85;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .emoji {
+            font-size: 4rem;
+            animation: bounce 2s infinite;
+            margin-bottom: 10px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 60px;
+            width: 100%;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: #ff4a85;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 74, 133, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.1);
+            background-color: #e0356c;
+        }
+
+        #noBtn {
+            background-color: #999;
+            color: white;
+            transform: scale(1);
+        }
+
+        /* ပထမစာမျက်နှာနဲ့ ဒုတိယစာမျက်နှာ ခွဲရန် */
+        #page2 {
+            display: none; /* စဖွင့်ဖွင့်ချင်း ဖျောက်ထားမယ် */
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Floating Hearts Layer */
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            background-color: rgba(255, 105, 180, 0.4);
+            display: inline-block;
+            height: 20px;
+            margin: 0 10px;
+            position: relative;
+            transform: rotate(-45deg);
+            width: 20px;
+            animation: float 5s linear infinite;
+        }
+
+        .heart:before, .heart:after {
+            content: "";
+            background-color: rgba(255, 105, 180, 0.4);
+            border-radius: 50%;
+            height: 20px;
+            position: absolute;
+            width: 20px;
+        }
+
+        .heart:before { top: -10px; left: 0; }
+        .heart:after { left: 10px; top: 0; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(-45deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(-45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts" id="heartsContainer"></div>
+
+    <!-- ကတ်ပြားလေး -->
+    <div class="card">
+        
+        <!-- FIRST PAGE: ပထမစာမျက်နှာ -->
+        <div id="page1">
+            <div class="emoji">👋🥺</div>
+            <h1>ဟယ်လို... မင်းသမီးလေး</h1>
+            <p>စိတ်ဆိုးနေတဲ့ ကိုယ့်ရဲ့ ကောင်မလေးအတွက် တစ်ခုခု လုပ်ထားလို့ပါ။ စာမပြန်ခင် ဒါလေးကို အရင်ဆုံး ကြည့်ပေးပါဦးနော်...</p>
+            <button class="btn-primary" onclick="nextPage()">Next ➡️</button>
+        </div>
+
+        <!-- SECOND PAGE: ဒုတိယစာမျက်နှာ (စဖွင့်ရင် ဖျောက်ထားသည်) -->
+        <div id="page2">
+            <div class="emoji" id="mainEmoji">🥺❤️</div>
+            <h1 id="title">စိတ်ဆိုးပြေပါတော့နော်...</h1>
+            <p id="message">ကိုယ့်ကို စာမပြန်လို့ ရင်ထဲ တကယ် မကောင်းလို့ပါ။ ကိုယ်မှားသွားတာရှိရင် ခွင့်လွှတ်ပေးပါနော်။ နောက်ခါ မဖစ်စေရပါဘူးနော်။ စိတ်မဆိုးပါနဲ့တော့နော်... တစ်ကယ်တောင်းပန်ပါတယ်နော် မရည်ရွယ်ခဲ့ပါဘူး....</p>
+            
+            <div class="btn-container">
+                <button id="yesBtn" class="btn-primary" onclick="celebrate()">ပြေတယ် 🥰</button>
+                <button id="noBtn" onclick="shrinkButton()">မပြေဘူး 😡</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ပထမစာမျက်နှာကနေ ဒုတိယစာမျက်နှာသို့ သွားရန်
+        function nextPage() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'flex';
+            document.getElementById('page2').style.flexDirection = 'column';
+            document.getElementById('page2').style.alignItems = 'center';
+        }
+
+        // မပြေဘူးခလုတ်ကို နှိပ်ရင် သေးသွားစေမယ့် Logic
+        let currentScale = 1;
+        function shrinkButton() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // တစ်ခါနှိပ်ရင် ၂၀ ရာခိုင်နှုန်း သေးသွားမယ်
+            currentScale -= 0.2; 
+            
+            if (currentScale <= 0.2) {
+                // အရမ်းသေးသွားရင် ကွယ်ပျောက်သွားမယ်
+                noBtn.style.display = 'none'; 
+            } else {
+                noBtn.style.style = 'absolute';
+                // နေရာပါ ရွေ့မယ်၊ သေးလည်းသေးသွားမယ်
+                const container = document.querySelector('.card');
+                const maxWidth = container.clientWidth - noBtn.clientWidth;
+                const maxHeight = container.clientHeight - noBtn.clientHeight;
+                
+                const randomX = Math.floor(Math.random() * (maxWidth - 40)) + 20;
+                const randomY = Math.floor(Math.random() * (maxHeight - 140)) + 40;
+                
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                noBtn.style.transform = `scale(${currentScale})`;
+            }
+        }
+
+        // စိတ်ဆိုးပြေတယ် နှိပ်ရင် ဖြစ်မယ့်အရာ
+        function celebrate() {
+            document.getElementById('title').innerText = "စိတ်ဆိုးပြေပါတော့နော် စကားမပြောရပဲ မနေနိုင်လို့ပါ! 🎉";
+            document.getElementById('message').innerText = "နောက်ခါမဖစ်စေရပါဘူးနော်.. ဒီတစ်ခါနှောက်စုံးအဖစ် ခွင့်လွတ်ပေးပါနော်....အရမ်းချစ်ရတဲ့အမျိုးသမီးလေး စိတ်မဆိုးပါနဲ့တော့နော်... ❤️";
+            document.querySelector('.btn-container').style.display = 'none';
+            document.getElementById('mainEmoji').innerText = "🥰💖";
+            
+            // နှလုံးသားတွေ အများကြီးကျလာစေရန်
+            for(let i=0; i<30; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        // Floating Hearts Background Generator
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.width = heart.style.height = Math.random() * 15 + 10 + 'px';
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
